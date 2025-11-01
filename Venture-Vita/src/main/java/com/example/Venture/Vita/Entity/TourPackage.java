@@ -25,7 +25,6 @@ public class TourPackage {
 	    private Double price;
 	    private String duration;
 	    @Column(columnDefinition = "LONGTEXT")
-	    //@Column(length = 20000)
 	    @ElementCollection
 	    private List<String> itinerary = new ArrayList<>();
 	    private String imageUrl;
@@ -39,6 +38,9 @@ public class TourPackage {
 	    @Column(columnDefinition = "LONGTEXT")
 	    private List<String> highlights = new ArrayList<>(); // bullet pointents of Tour
 	    
+	    private String startDate;
+	    private String endDate;
+	    private String offer ; // price offer
 	 
 		public Long getId() {
 			return id;
@@ -113,6 +115,26 @@ public class TourPackage {
 		public void setHighlights(List<String> highlights) {
 			this.highlights = highlights;
 		}
+		public String getStartDate() {
+			return startDate;
+		}
+		public void setStartDate(String startDate) {
+			this.startDate = startDate;
+		}
+		public String getEndDate() {
+			return endDate;
+		}
+		public void setEndDate(String endDate) {
+			this.endDate = endDate;
+		}
+		public String getOffer() {
+			return offer;
+		}
+		public void setOffer(String offer) {
+			this.offer = offer;
+		}
+		
+		
 		
 		
 	    

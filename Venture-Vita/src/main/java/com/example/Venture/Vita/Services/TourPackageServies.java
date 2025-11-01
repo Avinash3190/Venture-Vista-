@@ -33,6 +33,9 @@ public class TourPackageServies {
         tp.setDifficultyLevel(dto.getDifficultyLevel());
         tp.setIncludes(dto.getIncludes());
         tp.setHighlights(dto.getHighlights());
+        tp.setStartDate(dto.getStartDate());
+        tp.setEndDate(dto.getEndDate());
+        tp.setOffer(dto.getOffer());
         return tp;
     }
 
@@ -51,6 +54,10 @@ public class TourPackageServies {
         dto.setDifficultyLevel(tp.getDifficultyLevel());
         dto.setIncludes(tp.getIncludes());
         dto.setHighlights(tp.getHighlights());
+        dto.setStartDate(tp.getStartDate());
+        dto.setEndDate(tp.getEndDate());
+        dto.setOffer(tp.getOffer());
+        
         return dto;
     }
     

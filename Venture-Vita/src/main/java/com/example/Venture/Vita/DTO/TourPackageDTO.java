@@ -19,6 +19,9 @@ public class TourPackageDTO {
 	    private String DifficultyLevel ; // Challenging , Moderate , Extreme
 	    private List<String> includes; 
 	    private List<String> highlights;
+	    private String startDate;
+	    private String endDate;
+	    private String offer ; 
 		public Long getId() {
 			return id;
 		}
@@ -92,6 +95,25 @@ public class TourPackageDTO {
 		public void setHighlights(List<String> highlights) {
 			this.highlights = highlights;
 		}
+		public String getStartDate() {
+			return startDate;
+		}
+		public void setStartDate(String startDate) {
+			this.startDate = startDate;
+		}
+		public String getEndDate() {
+			return endDate;
+		}
+		public void setEndDate(String endDate) {
+			this.endDate = endDate;
+		}
+		public String getOffer() {
+			return offer;
+		}
+		public void setOffer(String offer) {
+			this.offer = offer;
+		}
+		
 		
 	    
 		
