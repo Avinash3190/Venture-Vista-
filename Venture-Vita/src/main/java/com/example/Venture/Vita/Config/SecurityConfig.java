@@ -44,7 +44,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/email/trip-response").hasRole("ADMIN")
                 .requestMatchers("/api/sendMessage/create").permitAll()
                 .requestMatchers("/api/sendMessage/all" , "/api/sendMessage/update-status/{id}","/api/sendMessage/delete/{id}").hasRole("ADMIN")
-                .requestMatchers("/api/Billing/create" , "/api/Billing/All").hasRole("ADMIN")
+                .requestMatchers("/api/Billing/create" , "/api/Billing/All","/api/Delete/{id}").hasRole("ADMIN")
                 .anyRequest().permitAll()
             )
             .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

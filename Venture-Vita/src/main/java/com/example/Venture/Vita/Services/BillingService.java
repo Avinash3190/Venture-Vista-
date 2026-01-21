@@ -7,11 +7,16 @@ import org.springframework.stereotype.Service;
 
 import com.example.Venture.Vita.DTO.BillingDTO;
 import com.example.Venture.Vita.Entity.Billing;
+import com.example.Venture.Vita.Entity.TourPackage;
 import com.example.Venture.Vita.Repository.BillingRepository;
+import com.example.Venture.Vita.Repository.TourPackageRepository;
 import com.example.Venture.Vita.Services.BillingMailSenderService;
 
 @Service
 public class BillingService {
+	
+	   @Autowired
+	    private TourPackageRepository tourPackageRepository;
 	
 	@Autowired
 	private BillingRepository billingRepository;
@@ -21,6 +26,13 @@ public class BillingService {
 	
 	public BillingDTO generatebilling(BillingDTO dto) {
 		
+		TourPackage tourPackage = tourPackageRepository.findById(dto.getTourPackageId())
+		        .orElseThrow(() -> new RuntimeException("Tour Package not found"));
+
+		
+		double basePrice = tourPackage.getPrice();
+		double totalAmount = (dto.getAdults() * basePrice) + (dto.getChild() * (basePrice / 2));
+		
 		Billing bill = new Billing();
 		
 		bill.setName(dto.getName());
@@ -29,9 +41,10 @@ public class BillingService {
 		bill.setTripName(dto.getTripName());
 		bill.setAdults(dto.getAdults());
 		bill.setChild(dto.getChild());
-		bill.setAmount(dto.getAmount());
+        bill.setAmount(totalAmount);
 		bill.setStatus(dto.getStatus());
 		bill.setDate(dto.getDate());
+		 bill.setTourpackage(tourPackage);
 		
 		
 		 Billing savedBill = billingRepository.save(bill);
@@ -64,6 +77,7 @@ public class BillingService {
 		 response.setAmount(savedBill.getAmount());
 		 response.setStatus(savedBill.getStatus());
 		 response.setDate(savedBill.getDate());
+		 response.setTourPackageId(tourPackage.getId());
 		 
 		 return response;
 
@@ -72,25 +86,40 @@ public class BillingService {
 	// Get All Billing
 	
 	public List<BillingDTO> getAllBilling() {
-	    List<Billing> billings = billingRepository.findAll();
-
-	    // Convert entity list to DTO list
-	    List<BillingDTO> billingDTOs = billings.stream().map(bill -> {
-	        BillingDTO dto = new BillingDTO();
-	        dto.setId(bill.getId());
-	        dto.setName(bill.getName());
-	        dto.setEmail(bill.getEmail());
-	        dto.setPhone(bill.getPhone());
-	        dto.setTripName(bill.getTripName());
-	        dto.setAdults(bill.getAdults());
-	        dto.setChild(bill.getChild());
-	        dto.setAmount(bill.getAmount());
-	        dto.setDate(bill.getDate());
-	        dto.setStatus(bill.getStatus());
-	        return dto;
-	    }).toList();
-
-	    return billingDTOs;
+        return billingRepository.findAll().stream().map(bill -> {
+            BillingDTO dto = new BillingDTO();
+            dto.setId(bill.getId());
+            dto.setName(bill.getName());
+            dto.setEmail(bill.getEmail());
+            dto.setPhone(bill.getPhone());
+            dto.setTripName(bill.getTripName());
+            dto.setAdults(bill.getAdults());
+            dto.setChild(bill.getChild());
+            dto.setAmount(bill.getAmount());
+            dto.setDate(bill.getDate());
+            dto.setStatus(bill.getStatus());
+            if (bill.getTourpackage() != null) {
+                dto.setTourPackageId(bill.getTourpackage().getId());
+            }
+            return dto;
+        }).toList();
+    }
+	
+	// Delete Billing
+	
+	
+	public void deleteBilling(Long id) {
+		Billing bill = billingRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Billing not found with id "+ id));
+		billingRepository.delete(bill);
 	}
 
+	
+	
+	
 }
+	
+	
+
+
+

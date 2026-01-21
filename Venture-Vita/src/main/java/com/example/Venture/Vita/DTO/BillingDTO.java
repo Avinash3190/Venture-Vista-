@@ -19,12 +19,14 @@ public class BillingDTO {
 	private String Phone;
 	
 	private String TripName ;
-	private String Amount ;
+	private Double Amount ;
 	
-	private String Status = "Completed";// Paid or not
-	private String Adults;
-	private String Child;
+	private String Status = "Paid";// Paid or not
+	private int Adults;
+	private int Child;
 	private String Date;
+	
+	private Long tourPackageId;
 	
 	
 	public Long getId() {
@@ -58,10 +60,10 @@ public class BillingDTO {
 		TripName = tripName;
 	}
 	
-	public String getAmount() {
+	public Double getAmount() {
 		return Amount;
 	}
-	public void setAmount(String amount) {
+	public void setAmount(Double amount) {
 		Amount = amount;
 	}
 	public String getStatus() {
@@ -70,16 +72,17 @@ public class BillingDTO {
 	public void setStatus(String status) {
 		Status = status;
 	}
-	public String getAdults() {
+	
+	public int getAdults() {
 		return Adults;
 	}
-	public void setAdults(String adults) {
+	public void setAdults(int adults) {
 		Adults = adults;
 	}
-	public String getChild() {
+	public int getChild() {
 		return Child;
 	}
-	public void setChild(String child) {
+	public void setChild(int child) {
 		Child = child;
 	}
 	public String getDate() {
@@ -88,6 +91,14 @@ public class BillingDTO {
 	public void setDate(String date) {
 		Date = date;
 	}
+	public Long getTourPackageId() {
+		return tourPackageId;
+	}
+	public void setTourPackageId(Long tourPackageId) {
+		this.tourPackageId = tourPackageId;
+	}
+	
+	
 	
 	
 	
